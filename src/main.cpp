@@ -360,8 +360,12 @@ void printTailscaleStatus() {
     char ip_str[16];
     microlink_ip_to_str(vpn_ip, ip_str);
 
-    Serial.printf("[TAILSCALE] Status: %s | VPN IP: %s\n", 
-                  connected ? "CONNECTED (ONLINE)" : "CONNECTING...", ip_str);
+    uint32_t free_heap = ESP.getFreeHeap();
+    uint32_t min_free = ESP.getMinFreeHeap();
+    int peers = microlink_get_peer_count(ml);
+    Serial.printf("[TAILSCALE] Status: %s | VPN IP: %s | Free Heap: %u bytes | Min Free: %u bytes | Peers: %d\n", 
+                  connected ? "CONNECTED (ONLINE)" : "CONNECTING...", ip_str,
+                  free_heap, min_free, peers);
   }
 }
 
